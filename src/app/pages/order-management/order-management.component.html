@@ -1,0 +1,30 @@
+<div class="admin-container">
+  <h2>{{ 'ORDER_MANAGEMENT_TITLE' | translate }}</h2>
+  <div class="button-container">
+    <button class="restore-order-btn" (click)="restoreOrder()">{{ 'RESTORE_ORDER' | translate }}</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>{{ 'ORDER_ID_HEADER' | translate }}</th>
+        <th>{{ 'ORDER_INSTANT_HEADER' | translate }}</th>
+        <th>{{ 'ORDER_ACTIONS_HEADER' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders"> 
+        <td>{{ order.id }}</td>
+        <td>{{ order.instant }}</td>
+        <td>
+          <button (click)="viewOrderDetails(order.id)">{{ 'VIEW_ORDER_DETAILS' | translate }}</button>
+          <button (click)="deleteOrder(order.id)">{{ 'DELETE_ORDER' | translate }}</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="pagination">
+    <button (click)="previousPage()" [disabled]="currentPage === 0">{{ 'PREVIOUS_PAGE' | translate }}</button>
+    <span [translate]="'PAGE_INFO'" [translateParams]="{currentPage: currentPage + 1, totalPages: totalPages}"></span>
+    <button (click)="nextPage()" [disabled]="currentPage + 1 >= totalPages">{{ 'NEXT_PAGE' | translate }}</button>
+  </div>
+</div>

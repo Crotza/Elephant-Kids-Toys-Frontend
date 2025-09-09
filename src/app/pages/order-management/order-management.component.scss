@@ -1,0 +1,185 @@
+.admin-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Courier New', Courier, monospace;
+
+  h2 {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  .button-container {
+    text-align: right;
+    margin-bottom: 10px;
+
+    .restore-order-btn {
+      background-color: #6C6D4E;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-family: 'Courier New', Courier, monospace;
+      margin-bottom: 10px;
+
+      &:hover {
+        background-color: #5a5b43;
+      }
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #f4f4f4;
+    }
+
+    button {
+      background-color: #6C6D4E;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      margin: 0 5px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-family: 'Courier New', Courier, monospace;
+      margin-bottom: 5px;
+
+      &:hover {
+        background-color: #5a5b43;
+      }
+
+      &:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+
+    button {
+      background-color: #6C6D4E;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      margin: 0 5px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-family: 'Courier New', Courier, monospace;
+
+      &:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+    }
+
+    span {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.2em;
+      padding: 0 10px;
+      text-align: center;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .admin-container {
+    padding: 15px;
+
+    table {
+      th, td {
+        padding: 8px;
+        font-size: 0.9em;
+      }
+
+      button {
+        padding: 5px 8px;
+        margin: 2px 3px;
+        margin-bottom: 5px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-container {
+    padding: 10px;
+
+    table {
+      th, td {
+        padding: 6px;
+        font-size: 0.8em;
+      }
+
+      button {
+        padding: 3px 5px;
+        margin: 2px 3px;
+        margin-bottom: 5px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-container {
+    padding: 5px;
+
+    h2 {
+      font-size: 1.5em;
+    }
+
+    .button-container {
+      text-align: center;
+    }
+
+    .restore-order-btn {
+      width: 35%;
+      padding: 10px;
+    }
+
+    table {
+      th, td {
+        padding: 4px;
+        font-size: 0.7em;
+      }
+
+      button {
+        padding: 3px 5px;
+        margin: 2px 3px;
+        margin-bottom: 5px;
+        font-size: 0.8em;
+      }
+    }
+
+    .pagination {
+      flex-direction: column;
+
+      button {
+        width: 25%;
+        margin: 5px 0;
+      }
+
+      span {
+        padding: 5px 0;
+        font-size: 0.9em;
+      }
+    }
+  }
+}

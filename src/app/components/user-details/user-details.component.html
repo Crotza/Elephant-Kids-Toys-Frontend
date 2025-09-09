@@ -1,0 +1,10 @@
+<div *ngIf="selectedUser" class="modal-overlay">
+  <div class="modal-content">
+    <h2><strong>{{ 'USER_DETAILS_TITLE' | translate }}</strong></h2>
+    <p><strong>{{ 'USER_ID' | translate }}:</strong> {{ selectedUser.id }}</p>
+    <p><strong>{{ 'USER_EMAIL' | translate }}:</strong> {{ selectedUser.email }}</p>
+    <p><strong>{{ 'USER_IS_DELETED' | translate }}:</strong> {{ selectedUser.isDeleted }}</p>
+    <p><strong>{{ 'USER_DELETED_AT' | translate }}:</strong> {{ selectedUser.deletedAt || 'N/A' }}</p>
+    <button (click)="closeDialog()">{{ 'USER_CLOSE' | translate }}</button>
+  </div>
+</div>

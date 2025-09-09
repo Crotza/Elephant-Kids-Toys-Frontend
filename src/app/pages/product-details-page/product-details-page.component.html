@@ -1,0 +1,51 @@
+<div class="product-details-container">
+  <div class="left-column">
+    <div class="breadcrumb">
+      <a routerLink="/">{{ 'HOME' | translate }}</a> / <a routerLink="/shop">{{ 'PRODUCTS' | translate }}</a> / {{ product.productName }}
+    </div>
+
+    <h1><strong>{{ product.productName }}</strong></h1>
+    <p class="shop-name">{{ 'SHOP_NAME' | translate }}</p>
+    <p class="price"><strong>${{ product.unitPrice }}</strong></p>
+
+    <div class="quantity-section">
+      <label for="quantity">{{ 'QUANTITY_LABEL' | translate }}</label>
+      <input type="number" id="quantity" [(ngModel)]="quantity" min="1" />
+    </div>
+    
+    <button class="add-to-cart-btn" (click)="addToCart()">{{ 'ADD_TO_CART' | translate }}</button>
+  </div>
+
+  <div class="image-container">
+    <img [src]="product.imageUrl" alt="{{ product.productName }}" class="zoom-image" #zoomImage/>
+  </div>  
+
+  <div class="right-column">
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nobis perspiciatis cumque voluptatum praesentium eveniet molestiae doloribus, 
+      rem non voluptatem laborum numquam maiores mollitia asperiores accusamus deleniti cum ad! Nulla, quaerat.</p>
+  </div>
+</div>
+
+<div class="share-section">
+  <h3><strong>{{ 'SHARE_THIS' | translate }}</strong></h3>
+  <div class="share-buttons">
+    <button (click)="share('twitter')">{{ 'TWEET' | translate }}</button>
+    <button (click)="share('facebook')">{{ 'LIKE' | translate }}</button>
+    <button (click)="share('pinterest')">{{ 'PIN' | translate }}</button>
+  </div>
+</div>
+
+<div class="you-may-like">
+  <h2><strong>{{ 'YOU_MAY_ALSO_LIKE' | translate }}</strong></h2>
+  <div class="products-container">
+    <div class="product-card" *ngFor="let product of products" (click)="navigateToProduct(product.id)">
+      <img class="product-image" [src]="product.imageUrl" alt="{{product.productName}}">
+      <div class="product-details">
+        <div class="shop-name">{{ 'SHOP' | translate }}</div>
+        <div class="product-name">{{ product.productName }}</div>
+        <div class="product-price"><strong>${{ product.unitPrice }}</strong></div>
+      </div>
+    </div>
+  </div>
+</div>

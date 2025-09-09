@@ -1,0 +1,130 @@
+.products-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 20px;
+}
+
+.product-card {
+  width: 250px;
+  text-align: center;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.product-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product-details {
+  margin-top: 10px;
+}
+
+.shop-name {
+  font-size: 14px;
+  color: #6C6D4E;
+  margin-bottom: 5px;
+}
+
+.product-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.product-price {
+  font-size: 16px;
+  color: #E5B457;
+}
+
+.you-may-like {
+  text-align: center;
+  margin-top: 2rem;
+
+  h2 {
+    font-family: 'Courier New', Courier, monospace;
+    color: #6C6D4E;
+  }
+
+  .products-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 1rem;
+  }
+
+  .product-card {
+    width: 200px;
+    text-align: center;
+    font-family: 'Courier New', Courier, monospace;
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.2s;
+    }
+
+    .product-details {
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+
+      .shop-name {
+        font-size: 14px;
+        color: #6C6D4E;
+      }
+
+      .product-name {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      .product-price {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #E5B457;
+      }
+    }
+
+    &:hover .product-image {
+      transform: scale(1.05);
+      border: 1px solid #6C6D4E;
+    }
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  button {
+    background-color: #6C6D4E;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    margin: 0 5px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8em;
+
+    &:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+  }
+
+  span {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8em;
+    margin: 0 5px;
+  }
+}

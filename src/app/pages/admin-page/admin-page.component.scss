@@ -1,0 +1,87 @@
+.admin-page {
+  text-align: center;
+  padding: 2rem; 
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 2em;
+    font-family: 'Courier New', Courier, monospace;
+    color: black;
+  }
+
+  .admin-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .admin-card {
+    background-color: #6C6D4E;
+    color: white;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    flex: 1 1 calc(33% - 40px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: white;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: transform 0.3s;
+
+      mat-icon {
+        font-size: 1.5em;
+      }
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .admin-card {
+      flex: 1 1 calc(50% - 20px);
+
+      button {
+        font-size: 1em;
+
+        mat-icon {
+          font-size: 1.2em;
+        }
+      }
+    }
+
+    h2 {
+      font-size: 1.5em;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .admin-card {
+      flex: 1 1 100%;
+
+      button {
+        font-size: 0.9em;
+
+        mat-icon {
+          font-size: 1em;
+        }
+      }
+    }
+
+    h2 {
+      font-size: 1.2em;
+    }
+  }
+}

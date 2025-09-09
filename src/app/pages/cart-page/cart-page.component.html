@@ -1,0 +1,75 @@
+<div class="cart-page">
+  <div *ngIf="cartItems.length === 0; else cartNotEmpty">
+    <div class="empty-cart">
+      <h2>{{ 'YOUR_CART' | translate }}</h2>
+      <p>{{ 'CART_EMPTY' | translate }}</p>
+      <a (click)="navigateToShopPage()" class="continue-shopping-link">{{ 'CONTINUE_SHOPPING' | translate }}</a>
+    </div>
+  </div>
+
+  <ng-template #cartNotEmpty>
+    <div class="cart-container">
+      <h2>{{ 'YOUR_CART' | translate }}</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="product-header">{{ 'PRODUCT_HEADER' | translate }}</th>
+            <th class="price-header">{{ 'PRICE_HEADER' | translate }}</th>
+            <th class="quantity-header">{{ 'QUANTITY_HEADER' | translate }}</th>
+            <th class="total-header">{{ 'TOTAL_HEADER' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of cartItems">
+            <td class="product-cell">
+              <img [src]="item.imageUrl" alt="{{ item.productName }}">
+              <span>{{ item.productName }}</span>
+            </td>
+            <td class="price-cell">${{ item.unitPrice }}</td>
+            <td class="quantity-cell">
+              <div class="quantity-controls">
+                <button class="quantity-btn" (click)="decreaseQuantity(item)">-</button>
+                <input type="text" [value]="item.quantity" readonly>
+                <button class="quantity-btn" (click)="increaseQuantity(item)">+</button>
+              </div>
+              <button class="remove-link" (click)="removeItem(item)">{{ 'REMOVE' | translate }}</button>
+            </td>
+            <td class="total-cell">${{ (item.unitPrice * item.quantity).toFixed(2) }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="cart-footer">
+        <div class="note-section">
+          <label for="note">{{ 'LEAVE_NOTE' | translate }}</label>
+          <textarea id="note" rows="4"></textarea>
+        </div>
+        <div class="summary-section">
+          <div class="terms-section">
+            <label for="termsCheckbox">
+              {{ 'ACCEPT_TERMS' | translate }} <a (click)="navigateToTermsAndConditions()" target="_blank" class="terms-link">{{ 'TERMS_AND_CONDITIONS' | translate }}</a>
+            </label>
+            <input type="checkbox" id="termsCheckbox" [(ngModel)]="termsAccepted">
+          </div>
+          
+          <div class="address-section">
+            <label for="address"><strong>{{ 'SELECT_ADDRESS' | translate }}</strong></label>
+            <select id="address" [(ngModel)]="selectedAddress">
+              <option *ngFor="let address of addresses" [value]="address.id">
+                {{ address.street }}, {{ address.houseNumber }} - {{ address.neighborhood }}, 
+                {{ address.zipCode }} - {{ address.country }} 
+                ({{ address.addressType }})
+              </option>
+            </select>
+          </div>
+
+          <div class="summary-details">
+            <div>{{ 'SUBTOTAL' | translate }}: ${{ getSubtotal() }}</div>
+            <div>{{ 'TOTAL_DISCOUNT' | translate }}: -{{ getTotalDiscount() }}</div>
+            <div class="total">{{ 'TOTAL' | translate }}: ${{ getTotal() }} USD</div>
+          </div>
+          <button [disabled]="!termsAccepted" (click)="placeOrder()">{{ 'PLACE_ORDER' | translate }}</button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</div>

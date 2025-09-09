@@ -1,0 +1,45 @@
+<div class="admin-container">
+  <h2>{{ 'CUSTOMER_MANAGEMENT_TITLE' | translate }}</h2>
+
+  <div class="button-container">
+    <button class="create-customer-btn">{{ 'CREATE_CUSTOMER' | translate }}</button>
+    <button class="restore-customer-btn" (click)="restoreCustomer()">{{ 'RESTORE_CUSTOMER' | translate }}</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>{{ 'ID_HEADER' | translate }}</th>
+        <th>{{ 'NAME_HEADER' | translate }}</th>
+        <th>{{ 'DOCUMENT_NUMBER_HEADER' | translate }}</th>
+        <th>{{ 'STATUS_HEADER' | translate }}</th>
+        <th>{{ 'TYPE_HEADER' | translate }}</th>
+        <th>{{ 'CREDIT_SCORE_HEADER' | translate }}</th>
+        <th>{{ 'ACTIONS_HEADER' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let customer of customers">
+        <td>{{ customer.id }}</td>
+        <td>{{ customer.customerName }}</td>
+        <td>{{ customer.documentNumber }}</td>
+        <td>{{ customer.customerStatus }}</td>
+        <td>{{ customer.customerType === 'NATURAL_PERSON' ? 'Natural' : 'Legal' }}</td>
+        <td>{{ customer.creditScore }}</td>
+        <td>
+          <button (click)="viewCustomerDetails(customer.id)">{{ 'VIEW_DETAILS' | translate }}</button>
+          <button (click)="editCustomer(customer.id)">{{ 'EDIT' | translate }}</button>
+          <button (click)="updateCreditScore(customer.id)">{{ 'UPDATE_CREDIT_SCORE' | translate }}</button>
+          <button (click)="updateCustomerStatus(customer.id)">{{ 'UPDATE_STATUS' | translate }}</button>
+          <button (click)="deleteCustomer(customer.id)">{{ 'DELETE' | translate }}</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button (click)="previousPage()" [disabled]="currentPage === 0">{{ 'PREVIOUS_PAGE' | translate }}</button>
+    <span [translate]="'PAGE_INFO'" [translateParams]="{currentPage: currentPage + 1, totalPages: totalPages}"></span>
+    <button (click)="nextPage()" [disabled]="currentPage + 1 >= totalPages">{{ 'NEXT_PAGE' | translate }}</button>
+  </div>
+</div>

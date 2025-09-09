@@ -1,0 +1,19 @@
+<div class="slider">
+  <div class="slides">
+    <div class="slide"><img src="assets/banner1.png" alt="Banner 1"></div>
+    <div class="slide"><img src="assets/banner2.png" alt="Banner 2"></div>
+    <div class="slide"><img src="assets/banner3.png" alt="Banner 3"></div>
+  </div>
+
+  <app-home-products></app-home-products>
+  <app-about-us></app-about-us>
+
+  <section class="join-community">
+    <h2><strong>{{ 'JOIN_COMMUNITY_TITLE' | translate }}</strong></h2>
+    <p>{{ 'JOIN_COMMUNITY_DESCRIPTION' | translate }} <strong>:)</strong></p>
+    <form class="subscription-form">
+      <input type="email" placeholder="{{ 'EMAIL_PLACEHOLDER' | translate }}" class="email-input" />
+      <button type="submit" class="subscribe-button">{{ 'SUBSCRIBE_BUTTON' | translate }}</button>
+    </form>
+  </section>  
+</div>

@@ -1,0 +1,31 @@
+<div class="admin-container">
+  <h2>{{ 'ROLE_MANAGEMENT_TITLE' | translate }}</h2>
+  <div class="button-container">
+    <button class="create-role-btn" (click)="createRole()">{{ 'CREATE_ROLE' | translate }}</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>{{ 'ROLE_ID_HEADER' | translate }}</th>
+        <th>{{ 'ROLE_AUTHORITY_HEADER' | translate }}</th>
+        <th>{{ 'ROLE_ACTIONS_HEADER' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let role of roles">
+        <td>{{ role.id }}</td>
+        <td>{{ role.authority }}</td>
+        <td>
+          <button (click)="viewRoleDetails(role.id)">{{ 'VIEW_ROLE_DETAILS' | translate }}</button>
+          <button (click)="editRole(role.id)">{{ 'EDIT_ROLE' | translate }}</button>
+          <button (click)="deleteRole(role.id)">{{ 'DELETE_ROLE' | translate }}</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="pagination">
+    <button (click)="previousPage()" [disabled]="currentPage === 0">{{ 'PREVIOUS_PAGE' | translate }}</button>
+    <span [translate]="'PAGE_INFO'" [translateParams]="{currentPage: currentPage + 1, totalPages: totalPages}"></span>
+    <button (click)="nextPage()" [disabled]="currentPage + 1 >= totalPages">{{ 'NEXT_PAGE' | translate }}</button>
+  </div>
+</div>

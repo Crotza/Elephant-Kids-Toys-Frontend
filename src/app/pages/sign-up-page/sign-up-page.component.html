@@ -1,0 +1,31 @@
+<div class="sign-up-container">
+  <h2>{{ 'CREATE_ACCOUNT' | translate }}</h2>
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group" *ngIf="!isVerificationStep">
+      <label for="name">{{ 'FULL_NAME_LABEL' | translate }}</label>
+      <input type="text" id="name" [(ngModel)]="name" name="name" required />
+    </div>
+    <div class="form-group" *ngIf="!isVerificationStep">
+      <label for="email">{{ 'EMAIL_LABEL' | translate }}</label>
+      <input type="email" id="email" [(ngModel)]="email" name="email" required />
+    </div>
+    <div class="form-group" *ngIf="!isVerificationStep">
+      <label for="password">{{ 'PASSWORD_LABEL' | translate }}</label>
+      <input type="password" id="password" [(ngModel)]="password" name="password" required />
+    </div>
+    <div class="form-group" *ngIf="!isVerificationStep">
+      <label for="confirmPassword">{{ 'CONFIRM_PASSWORD_LABEL' | translate }}</label>
+      <input type="password" id="confirmPassword" [(ngModel)]="confirmPassword" name="confirmPassword" required />
+    </div>
+    <div class="form-group" *ngIf="isVerificationStep">
+      <label for="verificationCode">{{ 'VERIFICATION_CODE_LABEL' | translate }}</label>
+      <input type="text" id="verificationCode" [(ngModel)]="verificationCode" name="verificationCode" required />
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{ isVerificationStep ? ('VERIFY_CODE' | translate) : ('SIGN_UP_BUTTON' | translate) }}</button>
+    </div>
+    <div class="login-link" *ngIf="!isVerificationStep">
+      <p>{{ 'ALREADY_HAVE_ACCOUNT' | translate }} <a (click)="navigateToSignIn()">{{ 'LOGIN_HERE' | translate }}</a></p>
+    </div>
+  </form>
+</div>

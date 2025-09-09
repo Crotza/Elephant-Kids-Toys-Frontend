@@ -1,0 +1,18 @@
+<div class="home-products-section">
+  <div class="products-title">
+    {{ 'PRODUCTS' | translate }}
+  </div>
+  <div class="products-container">
+    <div *ngFor="let product of products" class="product-card" (click)="navigateToProduct(product.id)">
+      <img [src]="product.imageUrl" alt="{{ product.productName }}" class="product-image" />
+      <div class="product-details">
+        <p class="shop-name">{{ 'SHOP_NAME' | translate }}</p>
+        <p class="product-name">{{ product.productName }}</p>
+        <p class="product-price"><strong>${{ product.unitPrice }}</strong></p>
+      </div>
+    </div>
+  </div>
+  <div class="view-all-link">
+    <a (click)="navigateToShopPage()">{{ 'VIEW_ALL' | translate }}</a>
+  </div>
+</div>

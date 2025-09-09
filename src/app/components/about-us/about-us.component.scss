@@ -1,0 +1,99 @@
+.about-us {
+  background-color: #D8D9CF;
+  padding: 40px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .about-us-content {
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+
+    .about-us-text {
+      max-width: 600px;
+      font-family: "Courier New", Courier, monospace;
+      color: #6C6D4E;
+
+      h2 {
+        font-size: 2rem;
+        color: #6C6D4E;
+        font-family: "Courier New", Courier, monospace;
+      }
+
+      p {
+        margin: 10px 0;
+        line-height: 1.6;
+      }
+    }
+
+    .about-us-image {
+      img {
+        margin-left: 3rem;
+        max-width: 500px;
+        max-height: 300px;
+        border-radius: 8px;
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .about-us-content {
+    .about-us-image {
+      img {
+        margin: 20px 0 0 0;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .about-us-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 0 10px;
+
+    .about-us-text {
+      h2 {
+        font-size: 1.8rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+
+    .about-us-image {
+      img {
+        max-width: 100%;
+        max-height: 250px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .about-us-content {
+    padding: 0 5px;
+
+    .about-us-text {
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      p {
+        font-size: 0.9rem;
+      }
+    }
+
+    .about-us-image {
+      img {
+        max-width: 100%;
+        max-height: 200px;
+      }
+    }
+  }
+}

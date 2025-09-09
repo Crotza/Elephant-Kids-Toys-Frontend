@@ -1,0 +1,80 @@
+.sign-up-container {
+  max-width: 400px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: transparent;
+  border: none;
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+
+  h2 {
+    margin-bottom: 1.5rem;
+    color: #6C6D4E;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #6C6D4E;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid #6C6D4E;
+      border-radius: 4px;
+      background-color: #EDEAEA;
+      font-family: "Courier New", Courier, monospace;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #6C6D4E;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: "Courier New", Courier, monospace;
+      text-decoration: none;
+      text-align: center;
+      width: 100%;
+      box-sizing: border-box;
+
+      &.btn-primary {
+        background-color: #6C6D4E;
+        color: #fff;
+
+        &:hover {
+          background-color: #E5B457;
+        }
+      }
+    }
+  }
+
+  .login-link {
+    margin-top: 1rem;
+    text-align: center;
+    color: #6C6D4E;
+
+    a {
+      color: #6C6D4E;
+      text-decoration: underline;
+      font-size: 0.9rem;
+
+      &:hover {
+        color: #E5B457;
+      }
+    }
+  }
+}

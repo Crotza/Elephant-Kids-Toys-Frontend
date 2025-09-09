@@ -1,0 +1,71 @@
+.slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.join-community {
+  background-color: #6C6D4E;
+  padding: 3rem;
+  text-align: center;
+
+  h2 {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 24px;
+    color: #D8D9CF;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 18px;
+    color: #D8D9CF;
+    margin-bottom: 20px;
+  }
+
+  .subscription-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+
+    .email-input {
+      font-family: 'Courier New', Courier, monospace;
+      padding: 10px;
+      border: 1px solid #D8D9CF;
+      border-radius: 4px;
+      background-color: #D8D9CF;
+      color: #6C6D4E;
+    }
+
+    .subscribe-button {
+      font-family: 'Courier New', Courier, monospace;
+      padding: 10px 20px;
+      border: 1px solid #D8D9CF;
+      border-radius: 4px;
+      background-color: #D8D9CF;
+      color: #6C6D4E;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #A3A4A0;
+      }
+    }
+  }
+}
+

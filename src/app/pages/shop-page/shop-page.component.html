@@ -1,0 +1,31 @@
+<div class="shop-page">
+  <div class="products-container">
+    <div *ngFor="let product of products" class="product-card" (click)="navigateToProduct(product.id)">
+      <img [src]="product.imageUrl" alt="{{ product.productName }}" class="product-image"/>
+      <div class="product-details">
+        <p class="shop-name">{{ 'SHOP_NAME' | translate }}</p>
+        <p class="product-name">{{ product.productName }}</p>
+        <p class="product-price"><strong>${{ product.unitPrice }}</strong></p>
+      </div>
+    </div>
+  </div>
+  <div class="pagination">
+    <button (click)="previousPage()" [disabled]="currentPage === 0">{{ 'PREVIOUS_PAGE' | translate }}</button>
+    <span [translate]="'PAGE_INFO'" [translateParams]="{currentPage: currentPage + 1, totalPages: totalPages}"></span>
+    <button (click)="nextPage()" [disabled]="currentPage + 1 >= totalPages">{{ 'NEXT_PAGE' | translate }}</button>
+  </div>
+
+  <div class="you-may-like">
+    <h2><strong>{{ 'YOU_MAY_LIKE' | translate }}</strong></h2>
+    <div class="products-container">
+      <div class="product-card" *ngFor="let product of recommendedProducts" (click)="navigateToProduct(product.id)">
+        <img class="product-image" [src]="product.imageUrl" alt="{{product.productName}}">
+        <div class="product-details">
+          <div class="shop-name">{{ 'SHOP_NAME' | translate }}</div>
+          <div class="product-name">{{ product.productName }}</div>
+          <div class="product-price"><strong>${{ product.unitPrice }}</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

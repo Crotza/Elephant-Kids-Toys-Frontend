@@ -1,0 +1,70 @@
+<div class="profile-container">
+  <h2>{{ 'MY_ACCOUNT' | translate }}</h2>
+  <div class="breadcrumbs">
+    <a (click)="navigateToHome()">{{ 'HOME' | translate }}</a> / <span>{{ 'ACCOUNT' | translate }}</span>
+  </div>
+
+  <div class="user-info">
+    <p>{{ user.name }}</p>
+    <p>{{ user.email }}</p>
+    <p>{{ user.address }}</p>
+  </div>
+
+  <div class="personal-info">
+    <h3>{{ 'PERSONAL_INFO' | translate }}</h3>
+    <div *ngIf="customer">
+      <p>{{ 'NAME' | translate }}: {{ customer.customerName }}</p>
+      <p>{{ 'DOCUMENT' | translate }}: {{ customer.documentNumber }}</p>
+      <button class="btn btn-edit" (click)="editCustomer()">{{ 'EDIT_PERSONAL_INFO' | translate }}</button>
+    </div>
+    <div *ngIf="!customer">
+      <p>{{ 'NO_PERSONAL_INFO' | translate }}</p>
+      <button class="btn btn-register" (click)="registerCustomer()">{{ 'REGISTER_PERSONAL_INFO' | translate }}</button>
+    </div>
+  </div>
+
+  <div class="address-info">
+    <h3>{{ 'ADDRESSES' | translate }}</h3>
+    <div *ngIf="addresses.length > 0">
+      <ul>
+        <li *ngFor="let address of addresses; let i = index" class="address-item">
+          <div class="address-actions">
+            <button class="btn btn-edit" (click)="editAddress(i)">{{ 'EDIT' | translate }}</button>
+            <button class="btn btn-remove" (click)="removeAddress(i)">{{ 'REMOVE' | translate }}</button>
+          </div>
+          {{ address.street }}, {{ address.houseNumber }}, 
+          {{ address.neighborhood }} - {{ address.zipCode }}, {{ address.country }}. 
+          ({{ address.addressType }}, id: {{ address.id }})
+        </li>
+      </ul>
+      <button class="btn btn-add" (click)="addAddress()">{{ 'ADD_ADDRESS' | translate }}</button>
+    </div>
+    <div *ngIf="addresses.length === 0">
+      <p>{{ 'NO_ADDRESSES' | translate }}</p>
+      <button class="btn btn-register" (click)="addAddress()">{{ 'REGISTER_ADDRESS' | translate }}</button>
+    </div>
+  </div>
+
+  <div class="orders-info">
+    <h3>{{ 'ORDERS' | translate }}</h3>
+    <div *ngIf="orders.length > 0">
+      <ul>
+        <li *ngFor="let order of orders" class="order-item">
+          <div class="order-actions">
+            <button class="btn btn-view" (click)="viewOrderDetails(order.id)">{{ 'VIEW_DETAILS' | translate }}</button>
+          </div>
+          {{ 'ORDER_ID' | translate }}: {{ order.id }}, 
+          {{ 'INSTANT' | translate }}: {{ order.instant | date:'short' }},
+          {{ 'TOTAL_PRICE' | translate }}: {{ order.totalPrice | currency }}
+        </li>
+      </ul>
+    </div>
+    <div *ngIf="orders.length === 0">
+      <p>{{ 'NO_ORDERS' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="logout">
+    <a (click)="logout()">{{ 'LOGOUT' | translate }}</a>
+  </div>
+</div>

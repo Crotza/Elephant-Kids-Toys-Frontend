@@ -1,0 +1,33 @@
+<div class="admin-container">
+  <h2>{{ 'USER_MANAGEMENT_TITLE' | translate }}</h2>
+  <div class="button-container">
+    <button class="create-user-btn" (click)="createUser()">{{ 'CREATE_USER' | translate }}</button>
+    <button class="restore-user-btn" (click)="restoreUser()">{{ 'RESTORE_USER' | translate }}</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>{{ 'USER_ID_HEADER' | translate }}</th>
+        <th>{{ 'USER_EMAIL_HEADER' | translate }}</th>
+        <th>{{ 'USER_ACTIONS_HEADER' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.id }}</td>
+        <td>{{ user.email }}</td>
+        <td>
+          <button (click)="viewUserDetails(user.id)">{{ 'VIEW_USER_DETAILS' | translate }}</button>
+          <button (click)="editUser(user.id)">{{ 'EDIT_USER' | translate }}</button>
+          <button (click)="deleteUser(user.id)">{{ 'DELETE_USER' | translate }}</button>
+          <button (click)="updateUserRoles(user.id)">{{ 'UPDATE_USER_ROLES' | translate }}</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="pagination">
+    <button (click)="previousPage()" [disabled]="currentPage === 0">{{ 'PREVIOUS_PAGE' | translate }}</button>
+    <span [translate]="'PAGE_INFO'" [translateParams]="{currentPage: currentPage + 1, totalPages: totalPages}"></span>
+    <button (click)="nextPage()" [disabled]="currentPage + 1 >= totalPages">{{ 'NEXT_PAGE' | translate }}</button>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<header>
+  <div class="promo-banner">{{ 'PROMO_BANNER' | translate }}</div>
+
+  <nav class="navbar">
+    <a (click)="redirectToHomePage()" class="logo">
+      <img src="assets/logo.png" alt="Elephant Toys Logo">
+    </a>
+
+    <ul class="nav-links">
+      <li><a (click)="redirectToShopPage()">{{ 'SHOP' | translate }}</a></li>
+    </ul>
+
+    <div class="icons">
+      <div class="dropdown">
+        <button class="dropbtn">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <div class="dropdown-content">
+          <a (click)="redirectToProfile()">
+            <mat-icon>person</mat-icon> {{ 'PROFILE' | translate }}
+          </a>
+          <a (click)="redirectToCart()">
+            <mat-icon>shopping_cart</mat-icon> {{ 'CART' | translate }}
+          </a>
+          <a *ngIf="isAdmin" (click)="redirectToAdminPage()">
+            <mat-icon>admin_panel_settings</mat-icon> {{ 'ADMIN' | translate }}
+          </a>
+          <a (click)="openLanguageSelector()">
+            <mat-icon>language</mat-icon> {{ 'LANGUAGE' | translate }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
